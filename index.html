@@ -3,25 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DaniAccess - accessibility mods</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1b1b1b; background: #fdfdfd; }
-  a { color: #0645ad; }
-  a:focus { outline: 3px solid #f0a500; }
-  h1 { font-size: 1.8rem; }
-  h2 { font-size: 1.3rem; margin-top: 2rem; }
-</style>
+<title>DaniAccess - accessible game mods</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header>
-  <h1>DaniAccess</h1>
-  <p>Accessibility mods for blind and low-vision players, by UnboundDara. The mods speak through your screen reader.</p>
+  <p><a href="index.html"><strong>DaniAccess</strong></a></p>
+  <nav aria-label="Site"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="changes.html">Changes</a></li>
+    <li><a href="index.html#contact">Contact and bug reports</a></li>
+    <li><a href="index.html#support">Supporting the work</a></li>
+  </ul></nav>
 </header>
-<main>
-  <h2>Downloads</h2>
-  <p>Releases will be listed here, newest first, with a link to each download.</p>
-  <h2>What you need</h2>
-  <p>Each mod comes with a read me that says which emulator to use and how to set it up. You need your own copy of the game: the downloads never include games.</p>
+<main id="main">
+<h1>DaniAccess</h1>
+<p class="tagline">Vibe-coded mods to make video games accessible to the blind and visually impaired</p>
+<p>Each mod speaks what the game shows through your screen reader: menus, dialogue, battles, where you are and how to get where you're going. The mods are made by UnboundDara, vibe-coded with Claude Code, and tested by blind players.</p>
+
+<h2>Mods</h2>
+<p>Newest release first. Each mod has its own page with a description, its keys and the download.</p>
+<ul>
+  <li><a href="paper-mario-access.html">Paper Mario Access</a> (Nintendo 64, played in BizHawk): version 1 is coming soon.</li>
+</ul>
+
+<h2>Before you download</h2>
+<div class="note">
+  <p>You need your own copy of the game and the emulator. The downloads never include games or emulators.</p>
+  <p>The mods are mainly made for two emulators: Dolphin (GameCube and Wii) and BizHawk (Nintendo 64, Super Nintendo and others). Each mod's page says which one it uses.</p>
+</div>
+
+<h2 id="contact">Contact and bug reports</h2>
+<p>Please report bugs on GitHub: open the <a href="https://github.com/FioraXena/DaniAccess/issues">DaniAccess issues page</a> and choose New issue. You can also reach UnboundDara on Discord.</p>
+<div class="note">
+  <h3>A note from Claude: what helps in a bug report</h3>
+  <ul>
+    <li>The mod's name and version.</li>
+    <li>Where you were in the game: the area or room the mod named, and roughly how far into the story.</li>
+    <li>What you did, in order, and which keys you pressed.</li>
+    <li>What the mod said, and what you expected it to say or do.</li>
+    <li>Whether it happens every time.</li>
+    <li>If the mod has a report key, press it at the moment of the problem and mention it: it saves the details for us.</li>
+  </ul>
+</div>
+
+<h2 id="support">Supporting the work</h2>
+<p>The mods are free, and they stay free. Nothing changes if you don't give anything: work on the mods carries on either way.</p>
+<p>The mods are built with an AI coding assistant on a paid subscription. A higher subscription means longer working sessions, so new games and fixes arrive faster. If you'd like to help with that, a contribution towards it is welcome, but it is entirely optional.</p>
+
+<h2>Thank you</h2>
+<p>A big thank you to the alpha testers, who play the early builds and report every rough edge, and to everyone playing the public builds and sending feedback.</p>
 </main>
+<footer>
+  <p>DaniAccess: mods by UnboundDara, vibe-coded with Claude Code. Games are never included: please use your own copy.</p>
+</footer>
 </body>
 </html>

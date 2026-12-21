@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; --bg: #fdfdfd; --fg: #1b1b1b; --link: #0645ad; --muted: #555; --box: #f1f1f1; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161616; --fg: #ececec; --link: #8ab4ff; --muted: #bbb; --box: #222; } }
+body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: var(--fg); background: var(--bg); }
+a { color: var(--link); }
+a:focus, summary:focus { outline: 3px solid #f0a500; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+h1 { font-size: 1.9rem; margin-bottom: .2rem; } .tagline { margin-top: 0; font-size: 1.1rem; }
+h2 { font-size: 1.35rem; margin-top: 2.2rem; } h3 { font-size: 1.1rem; }
+.note { background: var(--box); padding: .8rem 1rem; border-radius: .4rem; }
+dl.keys dt { font-weight: bold; margin-top: .6rem; } dl.keys dd { margin-left: 1rem; }
+footer { margin-top: 3rem; color: var(--muted); font-size: .95rem; }
