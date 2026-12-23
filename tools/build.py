@@ -6,7 +6,8 @@ import html, json, os, re
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = json.load(open(os.path.join(SITE, "tools", "progress.json"), encoding="utf-8"))
 MENU = [("news.html", "News"), ("downloads.html", "Downloads"), ("changelog.html", "Access Changelog"),
-        ("demos.html", "Showcases"), ("contact.html", "Contact and Support")]
+        ("demos.html", "Showcases"), ("completed.html", "Completed Projects"),
+        ("contact.html", "Contact and Support")]
 FOOT = ('<footer>\n  <p>DaniAccess: mods by UnboundDara, vibe-coded with Claude Code. Games are never included: '
         'please use your own copy.</p>\n</footer>\n</body>\n</html>\n')
 
@@ -66,6 +67,9 @@ issue_list = "\n".join(f'  <li><a href="{p["repo"]}/issues">{html.escape(p["name
 rel = "\n".join(f'<li><a href="{p["page"]}">{html.escape(p["name"])}</a> {bar(p, "Progress")}{gh_links(p)}</li>' for p in released)
 fut = "\n".join(f"<li>{bar(p)}</li>" for p in future)
 write("downloads.html", head("Downloads - DaniAccess") + f'''<h1>Downloads</h1>
+<div class="note">
+  <p>The mods are, as of yet, considered unfinished. This will require testing from the community. Visit <a href="completed.html">Completed Projects</a> to see what reached 100%! And as always, thank you to everyone who contributed feedback and bug reports!</p>
+</div>
 <p>Here you can download the needed stuff to run the games. No ROM's or emulators are included.</p>
 <div class="note">
   <p>You need your own copy of the game and the emulator. The mods are mainly made for two emulators: Dolphin (GameCube and Wii) and BizHawk (Nintendo 64, Super Nintendo and others). Each mod's page says which one it uses.</p>
@@ -81,6 +85,13 @@ write("downloads.html", head("Downloads - DaniAccess") + f'''<h1>Downloads</h1>
 </ul>
 </main>
 ''' + FOOT)
+
+# Completed Projects (user, 2026-12-23): every project at 100% in progress.json, by itself.
+done = "\n".join(f'<li>{html.escape(p["name"]) if not p.get("page") else f"""<a href="{p['page']}">{html.escape(p['name'])}</a>"""}: 100%</li>'
+                 for p in P["projects"] if p["percent"] >= 100)
+write("completed.html", head("Completed Projects - DaniAccess") + "<h1>Completed Projects</h1>\n<p>The mods that have reached 100% are listed here.</p>\n"
+      + (f'<ul class="projects">\n{done}\n</ul>' if done else '<p>None yet. See how far along each one is on the <a href="downloads.html">Downloads</a> page.</p>')
+      + "\n</main>\n" + FOOT)
 
 write("changelog.html", head("Access Changelog - DaniAccess") + '''<h1>Access Changelog</h1>
 <p>What changed in each public build. Choose a game; its versions are listed newest first.</p>

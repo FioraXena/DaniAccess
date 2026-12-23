@@ -1,5 +1,5 @@
 {
-  "_note": "Progress percentages (user, Questions for GitHub 36: milestones done out of all, including collectibles, side and optional content, and audio description). PROVISIONAL 2026-12-22: Claude's estimates from the project notes, to be agreed with the user (Questions for GitHub 42-44) before publishing. Edit here, then run: python tools/build.py",
+  "_note": "Progress percentages. Edit here, then run: python tools/build.py",
   "discord": "https://discord.gg/FuCwk2SeDM",
   "current": "paper-mario",
   "projects": [
