@@ -96,6 +96,12 @@ if __name__ == "__main__":
     state = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     projects = json.load(open(os.path.join(HERE, "progress.json"), encoding="utf-8"))["projects"]
     hooks = {"announcements": os.environ.get("DISCORD_ANNOUNCEMENTS_WEBHOOK"), "updates": os.environ.get("DISCORD_UPDATES_WEBHOOK")}
+    if os.environ.get("ANNOUNCER_TEST") == "true":  # started by hand: one plain line to each channel, nothing remembered
+        for name, hook in hooks.items():
+            if hook:
+                print(name, "ok" if post(hook, f"Test from the DaniAccess announcer: this should be in the {'announcements' if name == 'announcements' else 'mod updates'} channel.") else "failed")
+        json.dump(state, open(path, "w", encoding="utf-8"), indent=1)
+        sys.exit()
     if not any(hooks.values()):
         print("No Discord webhooks set yet: nothing to do.")
     try:

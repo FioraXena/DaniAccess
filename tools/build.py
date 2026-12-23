@@ -41,8 +41,7 @@ released = [p for p in projects if p.get("released")]
 future = [p for p in projects if not p.get("released")]
 
 write("index.html", head("DaniAccess - accessible game mods", f'''  <h1>DaniAccess</h1>
-  <p class="tagline">Vibe-coded accessibility modding for games</p>
-  <p class="tagline2">Vibe-coded mods to make video games accessible to the blind and visually impaired</p>
+  <p class="tagline">Vibe-coding video game accessibility mods</p>
   <h2>Current project</h2>
   {bar(cur)}
   <p>Check back often, to see it update!</p>

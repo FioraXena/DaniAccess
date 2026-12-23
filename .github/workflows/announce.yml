@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # every 15 minutes, for new mod releases
   workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test line to each channel
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -19,6 +24,7 @@ jobs:
           DISCORD_ANNOUNCEMENTS_WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK }}
           DISCORD_UPDATES_WEBHOOK: ${{ secrets.DISCORD_UPDATES_WEBHOOK }}
           GITHUB_TOKEN: ${{ github.token }}
+          ANNOUNCER_TEST: ${{ inputs.test }}
         run: |
           # What was announced lives on its own branch, so it never gets in the way of updates to the site.
           mkdir "$RUNNER_TEMP/state" && cd "$RUNNER_TEMP/state"

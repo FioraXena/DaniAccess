@@ -1,6 +1,6 @@
 {
   "_note": "Progress percentages (user, Questions for GitHub 36: milestones done out of all, including collectibles, side and optional content, and audio description). PROVISIONAL 2026-12-22: Claude's estimates from the project notes, to be agreed with the user (Questions for GitHub 42-44) before publishing. Edit here, then run: python tools/build.py",
-  "discord": "https://discord.gg/8HpRNr5ZG",
+  "discord": "https://discord.gg/FuCwk2SeDM",
   "current": "paper-mario",
   "projects": [
     {"id": "paper-mario", "name": "Paper Mario Access", "system": "Nintendo 64, BizHawk", "percent": 77, "page": "paper-mario-access.html", "released": true, "repo": "https://github.com/FioraXena/PaperMarioAccess"},
