@@ -48,7 +48,7 @@ def take_inbox(items):
 
 
 def page(items):
-    head = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
+    head = open(os.path.join(SITE, "downloads.html"), encoding="utf-8").read()
     header = head[head.index("<a class=\"skip\""):head.index("<main id=\"main\">")]
     footer = head[head.index("<footer>"):]
     rows = []
@@ -66,7 +66,7 @@ def page(items):
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>Demos - DaniAccess</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n'
-            + header + '<main id="main">\n<h1>Demos</h1>\n<p>' + INTRO + '</p>\n'
+            + header + '<main id="main">\n<h1>Showcases</h1>\n<p>' + INTRO + '</p>\n'
             '<h2>Access Showcases</h2>\n<p>Newest first.</p>\n<ul class="demos">\n' + body + '\n</ul>\n</main>\n'
             + footer)
 
