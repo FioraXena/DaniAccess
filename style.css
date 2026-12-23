@@ -10,3 +10,5 @@ h2 { font-size: 1.35rem; margin-top: 2.2rem; } h3 { font-size: 1.1rem; }
 .note { background: var(--box); padding: .8rem 1rem; border-radius: .4rem; }
 dl.keys dt { font-weight: bold; margin-top: .6rem; } dl.keys dd { margin-left: 1rem; }
 footer { margin-top: 3rem; color: var(--muted); font-size: .95rem; }
+
+.demos { list-style: none; padding: 0; } .demos li { margin-bottom: 1.6rem; } .demos audio { width: 100%; max-width: 32rem; }
