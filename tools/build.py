@@ -28,7 +28,8 @@ def bar(p, label=None):
     n = html.escape(label or p["name"])
     return (f'<p class="progress"><label for="pr-{p["id"]}">{n}</label> '
             f'<progress id="pr-{p["id"]}" max="100" value="{p["percent"]}">{p["percent"]}%</progress> '
-            f'{p["percent"]}%</p>')
+            f'{p["percent"]}%{" " + p["percent_word"] if p.get("percent_word") else ""}</p>'
+            + (f' <p>{html.escape(p["note"])}</p>' if p.get("note") else ""))
 
 
 def write(name, text):
