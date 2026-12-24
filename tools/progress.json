@@ -3,7 +3,7 @@
   "discord": "https://discord.gg/FuCwk2SeDM",
   "current": "paper-mario",
   "projects": [
-    {"id": "paper-mario", "name": "Paper Mario Access", "system": "Nintendo 64, BizHawk", "percent": 59, "percent_word": "playtested", "note": "(Note: This is playtested by me, in an attempt to reach 100%. One way to contribute would be to assist in our goal of reaching that 100%!)", "page": "paper-mario-access.html", "released": true, "repo": "https://github.com/FioraXena/PaperMarioAccess"},
+    {"id": "paper-mario", "name": "Paper Mario Access", "system": "Nintendo 64, BizHawk", "percent": 73, "percent_word": "playtested", "note": "(Note: This is playtested by me, in an attempt to reach 100%. One way to contribute would be to assist in our goal of reaching that 100%!)", "page": "paper-mario-access.html", "released": true, "repo": "https://github.com/FioraXena/PaperMarioAccess"},
     {"id": "super-metroid", "name": "Super Metroid", "percent": 5},
     {"id": "earthbound", "name": "EarthBound", "percent": 8},
     {"id": "punch-out", "name": "Punch-Out", "percent": 0},
