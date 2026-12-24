@@ -47,9 +47,13 @@ write("index.html", head("DaniAccess - accessible game mods", f'''  <h1>DaniAcce
   <h2>Current project</h2>
   {bar(cur)}
   <p>Check back often, to see it update!</p>
-''') + f'''<h2>Welcome</h2>
+''') + f'''<h2 id="percentage">Current Project Percentage Calculation</h2>
+<p>I have a little percentage bar next to the name of the current project, and this is calculated so that someone can track not how much of the mod is built, but completable.</p>
+<p>With Paper Mario, I used my own save file, and playthrough to try and give as accurate a run as possible, so everybody knew it could be done.</p>
+<p>As of writing this, future releases may feature a "thanks to" to go with that counter, as testers play through, allowing me to speed up progress in the coding department.</p>
+<p>Happy gaming, and if you're like me, keep an eye on those percentages for a complete product, because they will be coming!</p>
+<h2>Welcome</h2>
 <p>Welcome to DaniAccess, a page dedicated to sharing many projects I am working on, along with updates as I make progress.</p>
-<p>The progress bar for the current project is at the top of this page, with a percentage marking how far along we are. This will include audio description in the percentages.</p>
 <p>Note that while the mods themselves are coded with ClaudeCode, I have been playtesting to ensure they work, and I am intent on making sure they pass the checks of additional tests. That's where you, the public comes in!</p>
 </main>
 ''' + FOOT)
@@ -67,6 +71,7 @@ issue_list = "\n".join(f'  <li><a href="{p["repo"]}/issues">{html.escape(p["name
                        for p in released if p.get("repo"))
 rel = "\n".join(f'<li><a href="{p["page"]}">{html.escape(p["name"])}</a> {bar(p, "Progress")}{gh_links(p)}</li>' for p in released)
 fut = "\n".join(f"<li>{bar(p)}</li>" for p in future)
+begun = sum(p["percent"] > 0 for p in projects)
 write("downloads.html", head("Downloads - DaniAccess") + f'''<h1>Downloads</h1>
 <div class="note">
   <p>The mods are, as of yet, considered unfinished. This will require testing from the community. Visit <a href="completed.html">Completed Projects</a> to see what reached 100%! And as always, thank you to everyone who contributed feedback and bug reports!</p>
@@ -75,6 +80,7 @@ write("downloads.html", head("Downloads - DaniAccess") + f'''<h1>Downloads</h1>
 <div class="note">
   <p>You need your own copy of the game and the emulator. The mods are mainly made for two emulators: Dolphin (GameCube and Wii) and BizHawk (Nintendo 64, Super Nintendo and others). Each mod's page says which one it uses.</p>
 </div>
+<p>Each percentage shows how much of the game has been playtested. {begun} of the {len(projects)} projects {"is" if begun == 1 else "are"} above 0% so far. <a href="index.html#percentage">How the percentage is calculated</a>.</p>
 <ul class="projects">
 {rel}
 </ul>

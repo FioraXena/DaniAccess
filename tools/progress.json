@@ -1,17 +1,17 @@
 {
-  "_note": "Progress percentages. Edit here, then run: python tools/build.py",
+  "_note": "Percent playtested: how much of the GAME the user has done in their own save (Shift+1 count), for every project (user, 2026-12-24). Edit here, then run: python tools/build.py",
   "discord": "https://discord.gg/FuCwk2SeDM",
   "current": "paper-mario",
   "projects": [
     {"id": "paper-mario", "name": "Paper Mario Access", "system": "Nintendo 64, BizHawk", "percent": 73, "percent_word": "playtested", "note": "(Note: This is playtested by me, in an attempt to reach 100%. One way to contribute would be to assist in our goal of reaching that 100%!)", "page": "paper-mario-access.html", "released": true, "repo": "https://github.com/FioraXena/PaperMarioAccess"},
-    {"id": "super-metroid", "name": "Super Metroid", "percent": 5},
-    {"id": "earthbound", "name": "EarthBound", "percent": 8},
-    {"id": "punch-out", "name": "Punch-Out", "percent": 0},
-    {"id": "ocarina", "name": "Ocarina of Time", "percent": 5},
-    {"id": "majora", "name": "Majora's Mask", "percent": 2},
-    {"id": "ttyd", "name": "Paper Mario The Thousand-Year Door", "percent": 15},
-    {"id": "spm", "name": "Super Paper Mario", "percent": 0},
-    {"id": "xenoblade", "name": "Xenoblade Chronicles", "percent": 20},
-    {"id": "pokepark", "name": "PokePark Wii", "percent": 0}
+    {"id": "super-metroid", "name": "Super Metroid", "percent": 0, "percent_word": "playtested"},
+    {"id": "earthbound", "name": "EarthBound", "percent": 0, "percent_word": "playtested"},
+    {"id": "punch-out", "name": "Punch-Out", "percent": 0, "percent_word": "playtested"},
+    {"id": "ocarina", "name": "Ocarina of Time", "percent": 0, "percent_word": "playtested"},
+    {"id": "majora", "name": "Majora's Mask", "percent": 0, "percent_word": "playtested"},
+    {"id": "ttyd", "name": "Paper Mario The Thousand-Year Door", "percent": 0, "percent_word": "playtested"},
+    {"id": "spm", "name": "Super Paper Mario", "percent": 0, "percent_word": "playtested"},
+    {"id": "xenoblade", "name": "Xenoblade Chronicles", "percent": 5, "percent_word": "playtested"},
+    {"id": "pokepark", "name": "PokePark Wii", "percent": 0, "percent_word": "playtested"}
   ]
 }
