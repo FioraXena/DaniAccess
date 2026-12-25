@@ -1,11 +1,11 @@
 {
   "_note": "Percent playtested: how much of the GAME the user has done in their own save (Shift+1 count), for every project (user, 2026-12-24). Edit here, then run: python tools/build.py",
   "discord": "https://discord.gg/FuCwk2SeDM",
-  "current": "paper-mario",
+  "current": ["earthbound", "paper-mario"],
   "projects": [
-    {"id": "paper-mario", "name": "Paper Mario Access", "system": "Nintendo 64, BizHawk", "percent": 73, "percent_word": "playtested", "note": "(Note: This is playtested by me, in an attempt to reach 100%. One way to contribute would be to assist in our goal of reaching that 100%!)", "page": "paper-mario-access.html", "released": true, "repo": "https://github.com/FioraXena/PaperMarioAccess"},
+    {"id": "paper-mario", "name": "Paper Mario Access", "system": "Nintendo 64, BizHawk", "version": "Version 1", "percent": 73, "percent_word": "playtested", "note": "(Note: This is playtested by me, in an attempt to reach 100%. One way to contribute would be to assist in our goal of reaching that 100%!)", "page": "paper-mario-access.html", "released": true, "repo": "https://github.com/FioraXena/PaperMarioAccess"},
     {"id": "super-metroid", "name": "Super Metroid", "percent": 0, "percent_word": "playtested"},
-    {"id": "earthbound", "name": "EarthBound", "percent": 0, "percent_word": "playtested"},
+    {"id": "earthbound", "name": "EarthBound", "percent": 2, "percent_word": "playtested"},
     {"id": "punch-out", "name": "Punch-Out", "percent": 0, "percent_word": "playtested"},
     {"id": "ocarina", "name": "Ocarina of Time", "percent": 0, "percent_word": "playtested"},
     {"id": "majora", "name": "Majora's Mask", "percent": 0, "percent_word": "playtested"},

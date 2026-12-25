@@ -38,14 +38,14 @@ def write(name, text):
 
 
 projects = P["projects"]
-cur = next(p for p in projects if p["id"] == P["current"])
+cur = [next(p for p in projects if p["id"] == i) for i in P["current"]]  # in the order they are shown (user, 2026-12-25)
 released = [p for p in projects if p.get("released")]
 future = [p for p in projects if not p.get("released")]
 
 write("index.html", head("DaniAccess - accessible game mods", f'''  <h1>DaniAccess</h1>
   <p class="tagline">Vibe-coding video game accessibility mods</p>
-  <h2>Current project</h2>
-  {bar(cur)}
+  <h2>Current projects</h2>
+  {chr(10).join("  " + bar(p) for p in cur).strip()}
   <p>Check back often, to see it update!</p>
 ''') + f'''<h2 id="percentage">Current Project Percentage Calculation</h2>
 <p>I have a little percentage bar next to the name of the current project, and this is calculated so that someone can track not how much of the mod is built, but completable.</p>
@@ -69,7 +69,7 @@ def gh_links(p):
 
 issue_list = "\n".join(f'  <li><a href="{p["repo"]}/issues">{html.escape(p["name"])} issues</a></li>'
                        for p in released if p.get("repo"))
-rel = "\n".join(f'<li><a href="{p["page"]}">{html.escape(p["name"])}</a> {bar(p, "Progress")}{gh_links(p)}</li>' for p in released)
+rel = "\n".join(f'<li><a href="{p["page"]}">{html.escape(p["name"])}</a>{", " + p["version"] if p.get("version") else ""} {bar(p, "Progress")}{gh_links(p)}</li>' for p in released)
 fut = "\n".join(f"<li>{bar(p)}</li>" for p in future)
 begun = sum(p["percent"] > 0 for p in projects)
 write("downloads.html", head("Downloads - DaniAccess") + f'''<h1>Downloads</h1>
