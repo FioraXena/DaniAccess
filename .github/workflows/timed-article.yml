@@ -1,0 +1,68 @@
+# Posts one article to the News page at a set time, with no computer on (user, 2026-12-25). The text is in the secret
+# TIMED_ARTICLE, so it is not public early. Does nothing if the article is already on the page.
+name: Timed article
+on:
+  schedule:
+    - cron: "25 17 25 12 *"   # a second chance, in case the waiting run was cut off
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Try every step now, without posting
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+  actions: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ARTICLE: ${{ secrets.TIMED_ARTICLE }}
+      ID: paper-mario-access-v1
+      AT: "2026-12-25T17:05:00Z"
+      DRY: ${{ inputs.dry_run }}
+    steps:
+      - name: Wait for the time
+        run: |
+          now=$(date +%s); at=$(date -d "$AT" +%s)
+          if [ "$DRY" = true ]; then echo "dry run: no waiting ($((at - now)) seconds to go)"; exit 0; fi
+          if [ $((now - at)) -gt 43200 ]; then echo "The day has passed."; exit 1; fi
+          while [ "$(date +%s)" -lt "$at" ]; do left=$((at - $(date +%s))); echo "$left seconds to go"; sleep $((left > 600 ? 600 : left)); done
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Post
+        run: |
+          cat > "$RUNNER_TEMP/add.py" <<'PY'
+          import os, sys
+          s = open("news.html", encoding="utf-8", newline="").read()
+          art, mark = os.environ["ARTICLE"].replace("\r\n", "\n").strip() + "\n", "<h1>News</h1>"
+          if f'id="{os.environ["ID"]}"' in s: sys.exit(3)
+          assert f'id="{os.environ["ID"]}"' in art and art.rstrip().endswith("</article>") and s.count(mark) == 1
+          end = s.index("\n", s.index(mark)) + 1
+          e = "\r\n" if "\r\n" in s else "\n"
+          open("news.html", "w", encoding="utf-8", newline="").write(s[:end] + art.replace("\n", e) + s[end:])
+          PY
+          git config user.name DaniAccess; git config user.email FioraXena@users.noreply.github.com
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            code=0; python3 "$RUNNER_TEMP/add.py" || code=$?
+            if [ $code = 3 ]; then echo "Already posted: nothing to do."; exit 0; fi
+            [ $code = 0 ] || exit $code
+            git diff --stat; git commit -qam "News: Paper Mario Access V1"
+            if [ "$DRY" = true ]; then git push --dry-run origin HEAD:main; break; fi
+            git push -q origin HEAD:main && break
+            [ $try = 3 ] && exit 1; sleep 10
+          done
+          # A push made by a workflow does not rebuild the page or start the announcer by itself.
+          gh api -X POST "repos/$GH_REPO/pages/builds"
+          if [ "$DRY" != true ]; then
+            for i in $(seq 1 40); do
+              curl -s "https://fioraxena.github.io/DaniAccess/news.html?$i" | grep -q "id=\"$ID\"" && echo "It is on the page." && break; sleep 15
+            done
+          fi
+          gh workflow run announce.yml --ref main
