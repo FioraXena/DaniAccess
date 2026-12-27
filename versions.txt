@@ -1,0 +1,8 @@
+[mod]
+name=Paper Mario Access
+version=Version 1.01
+exe=Paper Mario Access.exe
+url=https://github.com/FioraXena/PaperMarioAccess/releases/download/V1.01/Paper.Mario.Access.zip
+sha256=dc8d6c2375a965715d613727913362af58e8f0f94a48ccb9cefe3e6ff319b8fe
+files=versions/paper-mario.txt
+files_sha256=158c28a80da5f42a5b99945c7558c6a362020775540f97083fce0e4ededef631

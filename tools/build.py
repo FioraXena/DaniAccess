@@ -85,6 +85,14 @@ write("downloads.html", head("Downloads - DaniAccess") + f'''<h1>Downloads</h1>
 {rel}
 </ul>
 
+<h2 id="updater">Updating a mod</h2>
+<p><a href="https://github.com/FioraXena/PaperMarioAccess/releases/latest/download/Update.DaniAccess.Mods.exe">Download Update DaniAccess Mods.exe</a>. It looks here for a newer version of your mod, asks before it changes anything, and keeps your saves and settings.</p>
+<ol>
+  <li>Close the emulator.</li>
+  <li>Put the updater in your mod's folder, beside the mod's own program. From Paper Mario Access Version 1.01 on, it is already there.</li>
+  <li>Run it, type y and press Enter.</li>
+</ol>
+
 <h2>Future Projects</h2>
 <p>These move up to the downloads when a version is ready, with its version number and progress.</p>
 <ul class="projects">
