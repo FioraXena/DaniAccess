@@ -1,9 +1,9 @@
-# Posts one article to the News page at a set time, with no computer on (user, 2026-12-25). The text is in the secret
+# Posts one article to the News page at a set time, with no computer on (user, 2026-12-25, again for 2027-01-01). The text is in the secret
 # TIMED_ARTICLE, so it is not public early. Does nothing if the article is already on the page.
 name: Timed article
 on:
   schedule:
-    - cron: "25 17 25 12 *"   # a second chance, in case the waiting run was cut off
+    - cron: "20 8 1 1 *"   # a second chance, in case the waiting run was cut off
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,8 +22,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       ARTICLE: ${{ secrets.TIMED_ARTICLE }}
-      ID: paper-mario-access-v1
-      AT: "2026-12-25T17:05:00Z"
+      ID: 2027-from-daniaccess
+      AT: "2027-01-01T08:00:00Z"
       DRY: ${{ inputs.dry_run }}
     steps:
       - name: Wait for the time
@@ -53,7 +53,7 @@ jobs:
             code=0; python3 "$RUNNER_TEMP/add.py" || code=$?
             if [ $code = 3 ]; then echo "Already posted: nothing to do."; exit 0; fi
             [ $code = 0 ] || exit $code
-            git diff --stat; git commit -qam "News: Paper Mario Access V1"
+            git diff --stat; git commit -qam "News: new article"
             if [ "$DRY" = true ]; then git push --dry-run origin HEAD:main; break; fi
             git push -q origin HEAD:main && break
             [ $try = 3 ] && exit 1; sleep 10
